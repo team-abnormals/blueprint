@@ -147,6 +147,16 @@ public abstract class RemolderProvider implements DataProvider {
 		public Entry path(String... names) {
 			return this.path(new NamesResourceSelector(names));
 		}
+		
+		/**
+		 * Changes the {@link ConditionedResourceSelector} instance used for selecting which resources to target.
+		 *
+		 * @param names A new array of names to target.
+		 * @return This entry.
+		 */
+		public Entry path(ResourceLocation... names) {
+			return this.path(new NamesResourceSelector(names));
+		}
 
 		/**
 		 * Changes the set used for selecting which packs to target.
