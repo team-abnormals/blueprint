@@ -14,6 +14,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.random.WeightedEntry;
 import net.minecraft.util.random.WeightedRandomList;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 
@@ -61,18 +62,18 @@ public record StructureRepaletterEntry(HolderSet<Structure> structures, Optional
 		return new SimpleStructureRepaletter(replacesBlock, replacesWith);
 	}
 
-	public static SimpleTagStructureRepaletter simple(TagKey<Block> replacesBlocks, Block replacesWith) {
-		return new SimpleTagStructureRepaletter(replacesBlocks, replacesWith);
+	public static SimpleStructureRepaletter simple(TagKey<Block> replacesBlocks, Block replacesWith) {
+		return new SimpleStructureRepaletter(replacesBlocks, replacesWith);
 	}
 
 	@SafeVarargs
-	public static WeightedStructureRepaletter weighted(Block replacesBlock, WeightedEntry.Wrapper<Block>... weightedPairs) {
+	public static WeightedStructureRepaletter weighted(Block replacesBlock, WeightedEntry.Wrapper<BlockState>... weightedPairs) {
 		return new WeightedStructureRepaletter(replacesBlock, WeightedRandomList.create(List.of(weightedPairs)));
 	}
 
 	@SafeVarargs
-	public static WeightedTagStructureRepaletter weighted(TagKey<Block> replacesBlocks, WeightedEntry.Wrapper<Block>... weightedPairs) {
-		return new WeightedTagStructureRepaletter(replacesBlocks, WeightedRandomList.create(List.of(weightedPairs)));
+	public static WeightedStructureRepaletter weighted(TagKey<Block> replacesBlocks, WeightedEntry.Wrapper<BlockState>... weightedPairs) {
+		return new WeightedStructureRepaletter(replacesBlocks, WeightedRandomList.create(List.of(weightedPairs)));
 	}
 
 	@SafeVarargs

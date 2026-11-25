@@ -4,7 +4,7 @@ import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.blueprint.common.world.modification.ModdedBiomeSlice;
 import com.teamabnormals.blueprint.common.world.modification.structure.SimpleStructureRepaletter;
 import com.teamabnormals.blueprint.common.world.modification.structure.StructureRepaletterEntry;
-import com.teamabnormals.blueprint.common.world.modification.structure.WeightedTagStructureRepaletter;
+import com.teamabnormals.blueprint.common.world.modification.structure.WeightedStructureRepaletter;
 import com.teamabnormals.blueprint.common.world.modification.structure.condition.AndStructureCondition;
 import com.teamabnormals.blueprint.common.world.modification.structure.condition.BiomeStructureCondition;
 import com.teamabnormals.blueprint.common.world.modification.structure.condition.ChanceStructureCondition;
@@ -69,42 +69,47 @@ public final class TestDatapackBuiltinEntriesProvider extends DatapackBuiltinEnt
 	private static void bootstrapStructureRepaletters(BootstrapContext<StructureRepaletterEntry> context) {
 		var structures = context.lookup(Registries.STRUCTURE);
 		var pieces = context.lookup(Registries.STRUCTURE_PIECE);
-		var blocks = context.lookup(Registries.BLOCK);
 		context.register(
 				PLANKS_BECOME_RANDOM_PLANKS_IN_MINESHAFTS,
 				repalette()
-					.repaletters(new WeightedTagStructureRepaletter(BlockTags.PLANKS, WeightedRandomList.create(WeightedEntry.wrap(Blocks.ACACIA_PLANKS, 1), WeightedEntry.wrap(Blocks.BIRCH_PLANKS, 1))))
-					.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.MINESHAFT)))
+						.repaletters(new WeightedStructureRepaletter(BlockTags.PLANKS, WeightedRandomList.create(WeightedEntry.wrap(Blocks.ACACIA_PLANKS.defaultBlockState(), 1), WeightedEntry.wrap(Blocks.BIRCH_PLANKS.defaultBlockState(), 1))))
+						.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.MINESHAFT)))
 		);
 		var biomes = context.lookup(Registries.BIOME);
 		context.register(
 				repaletterKey("fences_become_random_fences_in_mineshafts"),
 				repalette()
-					.condition(AndStructureCondition.and(new ChanceStructureCondition(0.5F), new BiomeStructureCondition(HolderSet.direct(biomes.getOrThrow(Biomes.FOREST)))))
-					.priority(50)
-					.repaletters(new WeightedTagStructureRepaletter(BlockTags.WOODEN_FENCES, WeightedRandomList.create(WeightedEntry.wrap(Blocks.CRIMSON_FENCE, 1), WeightedEntry.wrap(Blocks.WARPED_FENCE, 1))))
-					.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.MINESHAFT)))
+						.condition(AndStructureCondition.and(new ChanceStructureCondition(0.5F), new BiomeStructureCondition(HolderSet.direct(biomes.getOrThrow(Biomes.FOREST)))))
+						.priority(50)
+						.repaletters(new WeightedStructureRepaletter(BlockTags.WOODEN_FENCES, WeightedRandomList.create(WeightedEntry.wrap(Blocks.CRIMSON_FENCE.defaultBlockState(), 1), WeightedEntry.wrap(Blocks.WARPED_FENCE.defaultBlockState(), 1))))
+						.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.MINESHAFT)))
+		);
+		context.register(
+				repaletterKey("pickaxe_blocks_sometime_become_pink_wool_in_trial_chambers"),
+				repalette()
+						.repaletters(new SimpleStructureRepaletter(BlockTags.MINEABLE_WITH_PICKAXE, Blocks.PINK_WOOL, 0.50F))
+						.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.TRIAL_CHAMBERS)))
 		);
 		context.register(
 				repaletterKey("mossy_bricks_become_slime_blocks_in_cold_ocean_ruins"),
 				repalette()
-					.condition(new ChanceStructureCondition(0.5F))
-					.priority(0)
-					.repaletters(new SimpleStructureRepaletter(Blocks.MOSSY_COBBLESTONE, Blocks.SLIME_BLOCK))
-					.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.OCEAN_RUIN_COLD)))
+						.condition(new ChanceStructureCondition(0.5F))
+						.priority(0)
+						.repaletters(new SimpleStructureRepaletter(Blocks.MOSSY_COBBLESTONE, Blocks.SLIME_BLOCK))
+						.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.OCEAN_RUIN_COLD)))
 		);
 		context.register(
 				repaletterKey("cobblestone_becomes_mossy_cobblestone_in_pillager_outposts"),
 				repalette()
-					.repaletters(new SimpleStructureRepaletter(Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE))
-					.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.PILLAGER_OUTPOST)))
+						.repaletters(new SimpleStructureRepaletter(Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE))
+						.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.PILLAGER_OUTPOST)))
 		);
 		context.register(
 				repaletterKey("bookshelves_becomes_chiseled_bookshelves_in_stronghold_libraries"),
 				repalette()
-					.pieces(HolderSet.direct(pieces.getOrThrow(ResourceKey.create(Registries.STRUCTURE_PIECE, ResourceLocation.withDefaultNamespace("shli")))))
-					.repaletters(new SimpleStructureRepaletter(Blocks.BOOKSHELF, Blocks.CHISELED_BOOKSHELF))
-					.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.STRONGHOLD)))
+						.pieces(HolderSet.direct(pieces.getOrThrow(ResourceKey.create(Registries.STRUCTURE_PIECE, ResourceLocation.withDefaultNamespace("shli")))))
+						.repaletters(new SimpleStructureRepaletter(Blocks.BOOKSHELF, Blocks.CHISELED_BOOKSHELF))
+						.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.STRONGHOLD)))
 		);
 	}
 

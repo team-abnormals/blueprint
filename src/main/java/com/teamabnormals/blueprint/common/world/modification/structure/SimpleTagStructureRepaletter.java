@@ -1,8 +1,10 @@
 package com.teamabnormals.blueprint.common.world.modification.structure;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.teamabnormals.blueprint.common.codec.BlueprintExtraCodecs;
+import com.teamabnormals.blueprint.core.util.BlockUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -18,12 +20,26 @@ import org.jetbrains.annotations.Nullable;
  * @author SmellyModder (Luke Tonon)
  * @see StructureRepaletter
  */
-public record SimpleTagStructureRepaletter(TagKey<Block> replacesBlock, Block replacesWith) implements StructureRepaletter, StructureRepaletter.Replacer {
+@Deprecated(forRemoval = true)
+public record SimpleTagStructureRepaletter(TagKey<Block> replacesBlocks, BlockState replacesWith, float chance) implements StructureRepaletter, StructureRepaletter.Replacer {
+
+	public SimpleTagStructureRepaletter(TagKey<Block> replacesBlocks, Block replacesWith, float chance) {
+		this(replacesBlocks, replacesWith.defaultBlockState(), chance);
+	}
+
+	public SimpleTagStructureRepaletter(TagKey<Block> replacesBlocks, Block replacesWith) {
+		this(replacesBlocks, replacesWith.defaultBlockState(), 1.0F);
+	}
+
+	public SimpleTagStructureRepaletter(TagKey<Block> replacesBlocks, BlockState replacesWith) {
+		this(replacesBlocks, replacesWith, 1.0F);
+	}
 
 	public static final MapCodec<SimpleTagStructureRepaletter> CODEC = RecordCodecBuilder.mapCodec(instance -> {
 		return instance.group(
-				TagKey.codec(Registries.BLOCK).fieldOf("replaces_block").forGetter(repaletter -> repaletter.replacesBlock),
-				BuiltInRegistries.BLOCK.byNameCodec().fieldOf("replaces_with").forGetter(repaletter -> repaletter.replacesWith)
+				TagKey.codec(Registries.BLOCK).fieldOf("replaces_block").forGetter(repaletter -> repaletter.replacesBlocks),
+				BlueprintExtraCodecs.BLOCK_OR_BLOCKSTATE_CODEC.fieldOf("replaces_with").forGetter(repaletter -> repaletter.replacesWith),
+				Codec.FLOAT.optionalFieldOf("chance", 1.0F).forGetter(repaletter -> repaletter.chance)
 		).apply(instance, SimpleTagStructureRepaletter::new);
 	});
 
@@ -35,7 +51,7 @@ public record SimpleTagStructureRepaletter(TagKey<Block> replacesBlock, Block re
 	@Nullable
 	@Override
 	public BlockState getReplacement(ServerLevelAccessor level, BlockState state, RandomSource random) {
-		return state.is(this.replacesBlock) ? this.replacesWith.withPropertiesOf(state) : null;
+		return state.is(this.replacesBlocks) && level.getRandom().nextFloat() <= this.chance ? BlockUtil.transferAllBlockStates(state, this.replacesWith) : null;
 	}
 
 	@Override

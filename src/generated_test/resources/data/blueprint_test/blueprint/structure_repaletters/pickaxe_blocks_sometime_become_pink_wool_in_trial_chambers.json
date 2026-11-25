@@ -1,0 +1,9 @@
+{
+  "repaletter": {
+    "type": "blueprint:simple",
+    "chance": 0.5,
+    "replaces_block": "#minecraft:mineable/pickaxe",
+    "replaces_with": "minecraft:pink_wool"
+  },
+  "structures": "minecraft:trial_chambers"
+}

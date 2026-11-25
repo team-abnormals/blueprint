@@ -1,8 +1,10 @@
 package com.teamabnormals.blueprint.common.world.modification.structure;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.teamabnormals.blueprint.common.codec.BlueprintExtraCodecs;
+import com.teamabnormals.blueprint.core.util.BlockUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -20,12 +22,18 @@ import org.jetbrains.annotations.Nullable;
  * @author SmellyModder (Luke Tonon)
  * @see StructureRepaletter
  */
-public record WeightedTagStructureRepaletter(TagKey<Block> replacesBlocks, WeightedRandomList<WeightedEntry.Wrapper<Block>> replacesWith) implements StructureRepaletter, StructureRepaletter.Replacer {
+@Deprecated(forRemoval = true)
+public record WeightedTagStructureRepaletter(TagKey<Block> replacesBlocks, WeightedRandomList<WeightedEntry.Wrapper<BlockState>> replacesWith, float chance) implements StructureRepaletter, StructureRepaletter.Replacer {
+
+	public WeightedTagStructureRepaletter(TagKey<Block> replacesBlocks, WeightedRandomList<WeightedEntry.Wrapper<BlockState>> replacesWith) {
+		this(replacesBlocks, replacesWith, 1.0F);
+	}
 
 	public static final MapCodec<WeightedTagStructureRepaletter> CODEC = RecordCodecBuilder.mapCodec(instance -> {
 		return instance.group(
 				TagKey.codec(Registries.BLOCK).fieldOf("replaces_blocks").forGetter(repaletter -> repaletter.replacesBlocks),
-				WeightedRandomList.codec(WeightedEntry.Wrapper.codec(BuiltInRegistries.BLOCK.byNameCodec())).fieldOf("replaces_with").forGetter(repaletter -> repaletter.replacesWith)
+				WeightedRandomList.codec(WeightedEntry.Wrapper.codec(BlueprintExtraCodecs.BLOCK_OR_BLOCKSTATE_CODEC)).fieldOf("replaces_with").forGetter(repaletter -> repaletter.replacesWith),
+				Codec.FLOAT.optionalFieldOf("chance", 1.0F).forGetter(repaletter -> repaletter.chance)
 		).apply(instance, WeightedTagStructureRepaletter::new);
 	});
 
@@ -37,7 +45,7 @@ public record WeightedTagStructureRepaletter(TagKey<Block> replacesBlocks, Weigh
 	@Nullable
 	@Override
 	public BlockState getReplacement(ServerLevelAccessor level, BlockState state, RandomSource random) {
-		return state.is(this.replacesBlocks) ? this.replacesWith.getRandom(random).orElseThrow().data().withPropertiesOf(state) : null;
+		return state.is(this.replacesBlocks) && level.getRandom().nextFloat() <= this.chance ? BlockUtil.transferAllBlockStates(state, this.replacesWith.getRandom(random).orElseThrow().data()) : null;
 	}
 
 	@Override

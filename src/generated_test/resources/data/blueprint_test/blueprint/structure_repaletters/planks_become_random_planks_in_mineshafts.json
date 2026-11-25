@@ -6,8 +6,8 @@
     }
   ],
   "repaletter": {
-    "type": "blueprint:weighted_tag",
-    "replaces_blocks": "minecraft:planks",
+    "type": "blueprint:weighted",
+    "replaces_block": "#minecraft:planks",
     "replaces_with": [
       {
         "data": "minecraft:acacia_planks",
