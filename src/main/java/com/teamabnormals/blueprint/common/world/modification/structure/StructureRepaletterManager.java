@@ -50,6 +50,7 @@ public final class StructureRepaletterManager {
 		registerRepalleter(Blueprint.location("simple_tag"), SimpleTagStructureRepaletter.CODEC, SimpleTagStructureRepaletter.CODEC);
 		registerRepalleter(Blueprint.location("weighted"), WeightedStructureRepaletter.CODEC, WeightedStructureRepaletter.CODEC);
 		registerRepalleter(Blueprint.location("weighted_tag"), WeightedTagStructureRepaletter.CODEC, WeightedTagStructureRepaletter.CODEC);
+		registerRepalleter(Blueprint.location("chance"), ChanceStructureRepaletter.CODEC, ChanceStructureRepaletter.CODEC);
 		registerCondition(Blueprint.location("not"), NotStructureCondition.CODEC);
 		registerCondition(Blueprint.location("and"), AndStructureCondition.CODEC);
 		registerCondition(Blueprint.location("or"), OrStructureCondition.CODEC);

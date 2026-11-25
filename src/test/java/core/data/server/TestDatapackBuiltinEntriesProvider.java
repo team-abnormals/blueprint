@@ -2,6 +2,7 @@ package core.data.server;
 
 import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.blueprint.common.world.modification.ModdedBiomeSlice;
+import com.teamabnormals.blueprint.common.world.modification.structure.ChanceStructureRepaletter;
 import com.teamabnormals.blueprint.common.world.modification.structure.SimpleStructureRepaletter;
 import com.teamabnormals.blueprint.common.world.modification.structure.StructureRepaletterEntry;
 import com.teamabnormals.blueprint.common.world.modification.structure.WeightedStructureRepaletter;
@@ -87,7 +88,7 @@ public final class TestDatapackBuiltinEntriesProvider extends DatapackBuiltinEnt
 		context.register(
 				repaletterKey("pickaxe_blocks_sometime_become_pink_wool_in_trial_chambers"),
 				repalette()
-						.repaletters(new SimpleStructureRepaletter(BlockTags.MINEABLE_WITH_PICKAXE, Blocks.PINK_WOOL, 0.50F))
+						.repaletters(new ChanceStructureRepaletter(BlockTags.MINEABLE_WITH_PICKAXE, Blocks.PINK_WOOL, 0.50F))
 						.select(HolderSet.direct(structures.getOrThrow(BuiltinStructures.TRIAL_CHAMBERS)))
 		);
 		context.register(

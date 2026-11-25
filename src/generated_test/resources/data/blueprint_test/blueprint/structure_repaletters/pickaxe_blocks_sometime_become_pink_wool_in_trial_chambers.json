@@ -1,6 +1,6 @@
 {
   "repaletter": {
-    "type": "blueprint:simple",
+    "type": "blueprint:chance",
     "chance": 0.5,
     "replaces_block": "#minecraft:mineable/pickaxe",
     "replaces_with": "minecraft:pink_wool"
