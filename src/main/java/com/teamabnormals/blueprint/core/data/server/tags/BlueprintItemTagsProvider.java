@@ -31,6 +31,8 @@ public class BlueprintItemTagsProvider extends ItemTagsProvider {
 		this.copyWoodworksTags();
 		this.copy(BlueprintBlockTags.LEAF_PILES, LEAF_PILES);
 
+		this.tag(CHESTS_ALLOWED_IN_VEHICLES).addTag(Tags.Items.CHESTS_WOODEN).remove(Tags.Items.CHESTS_TRAPPED);
+
 		this.copy(Tags.Blocks.CHESTS_WOODEN, Tags.Items.CHESTS_WOODEN);
 		this.copy(Tags.Blocks.CHESTS_TRAPPED, Tags.Items.CHESTS_TRAPPED);
 		this.copy(Tags.Blocks.BOOKSHELVES, Tags.Items.BOOKSHELVES);

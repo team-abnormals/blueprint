@@ -14,6 +14,8 @@ public class BlueprintItemTags {
 
 	public static final TagKey<Item> LADDERS = TagUtil.itemTag("c", "ladders");
 
+	public static final TagKey<Item> CHESTS_ALLOWED_IN_VEHICLES = TagUtil.itemTag("c", "chests/allowed_in_vehicles");
+
 	public static final TagKey<Item> WOODEN_CHESTS = itemTag("wooden_chests");
 	public static final TagKey<Item> WOODEN_TRAPPED_CHESTS = itemTag("wooden_trapped_chests");
 	public static final TagKey<Item> WOODEN_LADDERS = itemTag("wooden_ladders");

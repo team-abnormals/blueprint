@@ -1,5 +1,6 @@
 package com.teamabnormals.blueprint.core.data.server;
 
+import com.teamabnormals.blueprint.core.other.tags.BlueprintItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
@@ -7,6 +8,8 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.Boat.Type;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -15,8 +18,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 
 import javax.annotation.Nullable;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -33,6 +38,15 @@ public class BlueprintRecipeProvider extends RecipeProvider {
 		ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, Blocks.CAKE).define('A', Tags.Items.DRINKS_MILK).define('B', Items.SUGAR).define('C', Items.WHEAT).define('E', Tags.Items.EGGS).pattern("AAA").pattern("BEB").pattern("CCC").unlockedBy("has_egg", has(Tags.Items.EGGS)).save(output);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE).requires(Tags.Items.PUMPKINS_NORMAL).requires(Items.SUGAR).requires(Tags.Items.EGGS).unlockedBy("has_pumpkin", has(Tags.Items.PUMPKINS)).save(output);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_SEEDS, 4).requires(Tags.Items.PUMPKINS_NORMAL).unlockedBy("has_pumpkin", has(Tags.Items.PUMPKINS)).save(output);
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, Items.CHEST_MINECART).requires(BlueprintItemTags.CHESTS_ALLOWED_IN_VEHICLES).requires(Items.MINECART).unlockedBy("has_minecart", has(Items.MINECART)).save(output);
+		chestBoat(output, Items.ACACIA_CHEST_BOAT, Items.ACACIA_BOAT);
+		chestBoat(output, Items.BIRCH_CHEST_BOAT, Items.BIRCH_BOAT);
+		chestBoat(output, Items.DARK_OAK_CHEST_BOAT, Items.DARK_OAK_BOAT);
+		chestBoat(output, Items.JUNGLE_CHEST_BOAT, Items.JUNGLE_BOAT);
+		chestBoat(output, Items.OAK_CHEST_BOAT, Items.OAK_BOAT);
+		chestBoat(output, Items.SPRUCE_CHEST_BOAT, Items.SPRUCE_BOAT);
+		chestBoat(output, Items.MANGROVE_CHEST_BOAT, Items.MANGROVE_BOAT);
 	}
 
 	public static void foodCookingRecipes(RecipeOutput recipeOutput, ItemLike input, ItemLike output) {
@@ -70,6 +84,10 @@ public class BlueprintRecipeProvider extends RecipeProvider {
 					.group(group)
 					.save(recipeOutput);
 		}
+	}
+
+	public static void chestBoat(RecipeOutput consumer, ItemLike chestBoat, ItemLike boat) {
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, chestBoat).requires(BlueprintItemTags.CHESTS_ALLOWED_IN_VEHICLES).requires(boat).group("chest_boat").unlockedBy("has_boat", has(ItemTags.BOATS)).save(consumer);
 	}
 
 	public void leafPileRecipes(RecipeOutput output, ItemLike leaves, ItemLike leafPile) {

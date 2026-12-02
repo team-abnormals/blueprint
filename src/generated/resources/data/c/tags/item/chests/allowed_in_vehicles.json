@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "#c:chests/trapped"
+  ],
+  "values": [
+    "#c:chests/wooden"
+  ]
+}

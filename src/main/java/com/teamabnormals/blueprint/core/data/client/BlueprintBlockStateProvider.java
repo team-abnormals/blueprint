@@ -5,6 +5,9 @@ import com.teamabnormals.blueprint.common.block.sign.BlueprintCeilingHangingSign
 import com.teamabnormals.blueprint.common.block.sign.BlueprintStandingSignBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallHangingSignBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
+import com.teamabnormals.blueprint.common.block.thatch.TrimmableThatchBlock;
+import com.teamabnormals.blueprint.common.block.thatch.TrimmableThatchSlabBlock;
+import com.teamabnormals.blueprint.common.block.thatch.TrimmableThatchStairBlock;
 import com.teamabnormals.blueprint.core.Blueprint;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -15,8 +18,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.*;
 import net.neoforged.neoforge.client.model.generators.*;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -239,9 +241,7 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 	public void pressurePlateBlock(Block block, ResourceLocation texture) {
 		ModelFile pressurePlate = models().pressurePlate(name(block), texture);
 		ModelFile pressurePlateDown = models().pressurePlateDown(name(block) + "_down", texture);
-		this.getVariantBuilder(block)
-				.partialState().with(PressurePlateBlock.POWERED, true).addModels(new ConfiguredModel(pressurePlateDown))
-				.partialState().with(PressurePlateBlock.POWERED, false).addModels(new ConfiguredModel(pressurePlate));
+		this.getVariantBuilder(block).partialState().with(PressurePlateBlock.POWERED, true).addModels(new ConfiguredModel(pressurePlateDown)).partialState().with(PressurePlateBlock.POWERED, false).addModels(new ConfiguredModel(pressurePlate));
 		this.blockItem(block);
 	}
 
@@ -288,12 +288,8 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 				BooleanProperty property = ChiseledBookShelfBlock.SLOT_OCCUPIED_PROPERTIES.get(i);
 				ResourceLocation slot = suffix(parent, "_slot_" + part);
 
-				builder.part().modelFile(this.models().withExistingParent(name + "_occupied_slot_" + part, slot).texture("texture", texture + "_occupied"))
-						.rotationY(rotation).uvLock(true).addModel()
-						.condition(HorizontalDirectionalBlock.FACING, direction).condition(property, true);
-				builder.part().modelFile(this.models().withExistingParent(name + "_empty_slot_" + part, slot).texture("texture", texture + "_empty"))
-						.rotationY(rotation).uvLock(true).addModel()
-						.condition(HorizontalDirectionalBlock.FACING, direction).condition(property, false);
+				builder.part().modelFile(this.models().withExistingParent(name + "_occupied_slot_" + part, slot).texture("texture", texture + "_occupied")).rotationY(rotation).uvLock(true).addModel().condition(HorizontalDirectionalBlock.FACING, direction).condition(property, true);
+				builder.part().modelFile(this.models().withExistingParent(name + "_empty_slot_" + part, slot).texture("texture", texture + "_empty")).rotationY(rotation).uvLock(true).addModel().condition(HorizontalDirectionalBlock.FACING, direction).condition(property, false);
 			}
 		}
 
@@ -421,12 +417,7 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 		builder.part().modelFile(post).addModel().condition(BlockStateProperties.NORTH, false).condition(BlockStateProperties.WEST, false).condition(BlockStateProperties.SOUTH, false).condition(BlockStateProperties.EAST, false).end();
 
 		for (Direction direction : Direction.Plane.HORIZONTAL.stream().toList()) {
-			builder.part().modelFile(direction == Direction.SOUTH || direction == Direction.WEST ? capAlt : cap).rotationY(direction.getAxis() == Axis.X ? 90 : 0).addModel()
-					.condition(BlockStateProperties.NORTH, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.NORTH)
-					.condition(BlockStateProperties.WEST, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.WEST)
-					.condition(BlockStateProperties.SOUTH, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.SOUTH)
-					.condition(BlockStateProperties.EAST, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.EAST)
-					.end();
+			builder.part().modelFile(direction == Direction.SOUTH || direction == Direction.WEST ? capAlt : cap).rotationY(direction.getAxis() == Axis.X ? 90 : 0).addModel().condition(BlockStateProperties.NORTH, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.NORTH).condition(BlockStateProperties.WEST, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.WEST).condition(BlockStateProperties.SOUTH, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.SOUTH).condition(BlockStateProperties.EAST, PipeBlock.PROPERTY_BY_DIRECTION.get(direction) == BlockStateProperties.EAST).end();
 
 		}
 
@@ -445,6 +436,139 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 		}
 		this.getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder().modelFile(models[state.getValue(BlockStateProperties.DUSTED)]).build());
 		this.simpleBlockItem(block, models[0]);
+	}
+
+	public static boolean isInner(StairsShape shape) {
+		return shape == StairsShape.INNER_LEFT || shape == StairsShape.INNER_RIGHT;
+	}
+
+	public static boolean isLeft(StairsShape shape) {
+		return shape == StairsShape.INNER_LEFT || shape == StairsShape.OUTER_LEFT;
+	}
+
+	public ModelFile thatchStairModel(StairsShape shape, Half half, ModelFile stairs, ModelFile top, ModelFile inner, ModelFile innerTop, ModelFile outer, ModelFile outerTop) {
+		if (shape == StairsShape.STRAIGHT) return half == Half.BOTTOM ? stairs : top;
+		if (isInner(shape)) return half == Half.BOTTOM ? inner : innerTop;
+		return half == Half.BOTTOM ? outer : outerTop;
+	}
+
+	public int thatchRotation(Direction facing, Half half, StairsShape shape) {
+		int yRot = (int) facing.getClockWise().toYRot();
+		if (isLeft(shape)) yRot += 270;
+		if (half == Half.TOP && shape == StairsShape.STRAIGHT) yRot += 180;
+		if (half == Half.TOP && isInner(shape)) yRot += 90;
+		return yRot % 360;
+	}
+
+	public int trimmedThatchRotation(Direction facing, Half half, StairsShape shape) {
+		int yRot = (int) facing.getClockWise().toYRot();
+		if (isLeft(shape)) yRot += 270;
+		if (shape != StairsShape.STRAIGHT && half == Half.TOP) yRot += 90;
+		return yRot % 360;
+	}
+
+	public ModelFile thatchModel(String name, String template, ResourceLocation texture) {
+		return this.models().withExistingParent(name, Blueprint.location(template)).texture("thatch", texture).texture("extrudes", texture.withSuffix("_extrudes")).renderType("cutout");
+	}
+
+	public ModelFile thatchBlockModel(String name, ResourceLocation texture) {
+		return thatchModel(name, "block/template_thatch", texture);
+	}
+
+	public ModelFile stairModel(String name, String suffix, ResourceLocation texture) {
+		return thatchModel(name + suffix, "block/template_thatch_stairs" + suffix, texture);
+	}
+
+	public void thatchBlocks(DeferredHolder<Block, ?> thatch, DeferredHolder<Block, ?> thatchStairs, DeferredHolder<Block, ?> thatchSlab) {
+		ResourceLocation texture = blockTexture(thatch.get());
+		this.thatchBlock(thatch);
+		this.thatchStairsBlock(thatchStairs, texture);
+		this.thatchSlabBlock(thatchSlab, texture);
+	}
+
+	public void trimmableThatchBlocks(DeferredHolder<Block, ?> thatch, DeferredHolder<Block, ?> thatchStairs, DeferredHolder<Block, ?> thatchSlab) {
+		ResourceLocation texture = blockTexture(thatch.get());
+		this.trimmableThatchBlock(thatch);
+		this.trimmableThatchStairsBlock(thatchStairs, texture);
+		this.trimmableThatchSlabBlock(thatchSlab, texture);
+	}
+
+	public void thatchBlock(DeferredHolder<Block, ?> thatch) {
+		String name = name(thatch.get());
+		this.getVariantBuilder(thatch.get()).partialState().addModels(new ConfiguredModel(thatchBlockModel(name, blockTexture(thatch.get()))));
+		this.blockItem(thatch);
+	}
+
+	public void thatchSlabBlock(DeferredHolder<Block, ?> thatchSlab, ResourceLocation texture) {
+		String name = name(thatchSlab.get());
+		this.slabBlock((SlabBlock) thatchSlab.get(), thatchModel(name, "block/template_thatch_slab", texture), thatchModel(name + "_top", "block/template_thatch_slab_top", texture), this.models().getExistingFile(texture));
+		this.blockItem(thatchSlab);
+	}
+
+	public void thatchStairsBlock(DeferredHolder<Block, ?> thatch, ResourceLocation texture) {
+		String name = name(thatch.get());
+		ModelFile stairs = stairModel(name, "", texture);
+		ModelFile inner = stairModel(name, "_inner", texture);
+		ModelFile outer = stairModel(name, "_outer", texture);
+		ModelFile innerTop = stairModel(name, "_inner_top", texture);
+		ModelFile outerTop = stairModel(name, "_outer_top", texture);
+		ModelFile top = stairModel(name, "_top", texture);
+
+		this.getVariantBuilder(thatch.get()).forAllStatesExcept(state -> {
+			Half half = state.getValue(StairBlock.HALF);
+			StairsShape shape = state.getValue(StairBlock.SHAPE);
+			return ConfiguredModel.builder().modelFile(thatchStairModel(shape, half, stairs, top, inner, innerTop, outer, outerTop)).rotationY(thatchRotation(state.getValue(StairBlock.FACING), half, shape)).uvLock(true).build();
+		}, StairBlock.WATERLOGGED);
+
+		this.blockItem(thatch);
+	}
+
+	public void trimmableThatchBlock(DeferredHolder<Block, ?> thatch) {
+		String name = name(thatch.get());
+		ResourceLocation texture = blockTexture(thatch.get());
+
+		this.getVariantBuilder(thatch.get()).partialState().with(TrimmableThatchBlock.TRIMMED, true).modelForState().modelFile(this.models().cubeAll(name + "_trimmed", texture)).addModel().partialState().with(TrimmableThatchBlock.TRIMMED, false).modelForState().modelFile(thatchBlockModel(name, texture)).addModel();
+
+		this.blockItem(thatch);
+	}
+
+	public void trimmableThatchStairsBlock(DeferredHolder<Block, ?> thatch, ResourceLocation texture) {
+		String name = name(thatch.get());
+		ModelFile stairs = stairModel(name, "", texture);
+		ModelFile inner = stairModel(name, "_inner", texture);
+		ModelFile outer = stairModel(name, "_outer", texture);
+		ModelFile innerTop = stairModel(name, "_inner_top", texture);
+		ModelFile outerTop = stairModel(name, "_outer_top", texture);
+		ModelFile top = stairModel(name, "_top", texture);
+
+		ModelFile stairsTrimmed = models().stairs(name + "_trimmed", texture, texture, texture);
+		ModelFile stairsInnerTrimmed = models().stairsInner(name + "_inner_trimmed", texture, texture, texture);
+		ModelFile stairsOuterTrimmed = models().stairsOuter(name + "_outer_trimmed", texture, texture, texture);
+
+		this.blockItem(thatch);
+		this.getVariantBuilder(thatch.get()).forAllStatesExcept(state -> {
+			Direction facing = state.getValue(StairBlock.FACING);
+			Half half = state.getValue(StairBlock.HALF);
+			StairsShape shape = state.getValue(StairBlock.SHAPE);
+
+			if (state.getValue(TrimmableThatchStairBlock.TRIMMED)) {
+				int yRot = trimmedThatchRotation(facing, half, shape);
+				return ConfiguredModel.builder().modelFile(shape == StairsShape.STRAIGHT ? stairsTrimmed : isInner(shape) ? stairsInnerTrimmed : stairsOuterTrimmed).rotationX(half == Half.BOTTOM ? 0 : 180).rotationY(yRot).uvLock(yRot != 0 || half == Half.TOP).build();
+			}
+
+			int yRot = thatchRotation(facing, half, shape);
+			return ConfiguredModel.builder().modelFile(thatchStairModel(shape, half, stairs, top, inner, innerTop, outer, outerTop)).rotationY(yRot).uvLock(yRot != 0 || half == Half.TOP).build();
+		}, StairBlock.WATERLOGGED);
+	}
+
+	public void trimmableThatchSlabBlock(DeferredHolder<Block, ?> thatchSlab, ResourceLocation texture) {
+		String name = name(thatchSlab.get());
+		ModelFile bottom = thatchModel(name, "block/template_thatch_slab", texture);
+		ModelFile top = thatchModel(name + "_top", "block/template_thatch_slab_top", texture);
+		ModelFile bottomTrimmed = this.models().slab(name + "_trimmed", texture, texture, texture);
+		ModelFile topTrimmed = this.models().slabTop(name + "_top_trimmed", texture, texture, texture);
+		getVariantBuilder(thatchSlab.get()).partialState().with(SlabBlock.TYPE, SlabType.BOTTOM).with(TrimmableThatchSlabBlock.TRIMMED, true).addModels(new ConfiguredModel(bottomTrimmed)).partialState().with(SlabBlock.TYPE, SlabType.TOP).with(TrimmableThatchSlabBlock.TRIMMED, true).addModels(new ConfiguredModel(topTrimmed)).partialState().with(SlabBlock.TYPE, SlabType.DOUBLE).with(TrimmableThatchSlabBlock.TRIMMED, true).addModels(new ConfiguredModel(this.models().getExistingFile(texture.withSuffix("_trimmed")))).partialState().with(SlabBlock.TYPE, SlabType.BOTTOM).with(TrimmableThatchSlabBlock.TRIMMED, false).addModels(new ConfiguredModel(bottom)).partialState().with(SlabBlock.TYPE, SlabType.TOP).with(TrimmableThatchSlabBlock.TRIMMED, false).addModels(new ConfiguredModel(top)).partialState().with(SlabBlock.TYPE, SlabType.DOUBLE).with(TrimmableThatchSlabBlock.TRIMMED, false).addModels(new ConfiguredModel(this.models().getExistingFile(texture)));
+		this.blockItem(thatchSlab);
 	}
 
 	public ModelFile particle(Block block, ResourceLocation texture) {
