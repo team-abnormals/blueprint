@@ -1,5 +1,5 @@
-* Modded biome slices are now faster at high slice counts
-* Added an event for modifying slices right before they get assigned to dimensions
-* OverlayModdedBiomeProvider now supports choosing which "underlay" biome provider it uses
-* Added finalize(...) method to ModdedBiomeProvider so custom types can initialize generation data that is server-data-dependent
-* Remolded resource streams are no longer single-use (fixes some rare incompatibilities)
+* Add TagKey<Block> input and Blockstate output to Simple and Weighted repaletters
+* Add `blueprint:chance` structure repaletter type, for replacing individual blocks a certain percent of the time (separate from the overall chance condition)
+* Add a small util function to Remolder providers
+* Replace boat and minecart recipes' weird chest ingredient with a `c:chests/allowed_in_vehicles` tag
+* Add datagen utils for Thatch models
