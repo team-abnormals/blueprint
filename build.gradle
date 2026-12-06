@@ -3,7 +3,7 @@ plugins {
     id "idea"
     id "maven-publish"
     id "net.neoforged.moddev" version "2.0.148"
-    id "me.modmuss50.mod-publish-plugin" version "1.0.0"
+    id "me.modmuss50.mod-publish-plugin" version "2.2.0"
 }
 
 version = "${project.mc_version}-${project.mod_version}"
@@ -143,6 +143,7 @@ publishMods {
         accessToken = providers.gradleProperty("MODRINTH_API_KEY")
         projectId = project.modrinth_id
         minecraftVersions.add(project.mc_version)
+        environment = CLIENT_AND_SERVER
     }
 
     curseforge {
@@ -151,6 +152,8 @@ publishMods {
         projectId = project.curseforge_id
         projectSlug = project.mod_id
         minecraftVersions.add(project.mc_version)
+        client = true
+        server = true
     }
 
     discord() {
