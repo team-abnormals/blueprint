@@ -3,7 +3,6 @@ package com.teamabnormals.blueprint.core;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 import com.teamabnormals.blueprint.client.BlueprintShaders;
-import com.teamabnormals.blueprint.client.PlushCampaignHandler;
 import com.teamabnormals.blueprint.client.RewardHandler;
 import com.teamabnormals.blueprint.client.renderer.BlueprintBoatRenderer;
 import com.teamabnormals.blueprint.client.renderer.block.BlueprintChestBlockEntityRenderer;
@@ -55,7 +54,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
@@ -145,8 +143,6 @@ public final class Blueprint {
 			bus.addListener(RewardHandler::addLayers);
 			bus.addListener(BlueprintShaders::registerShaders);
 			bus.addListener(BlueprintSpriteSources::register);
-
-			PlushCampaignHandler.INSTANCE.setup();
 		}
 
 		bus.addListener(BlueprintDataPackRegistries::registerRegistries);
