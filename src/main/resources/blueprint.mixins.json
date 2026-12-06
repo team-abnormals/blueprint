@@ -33,6 +33,7 @@
     "client.CameraMixin",
     "client.ClientLevelMixin",
     "client.IntegratedServerMixin",
+    "client.ItemModelGeneratorMixin",
     "client.MinecraftMixin",
     "client.ModelPartMixin",
     "client.PlayerRendererMixin",

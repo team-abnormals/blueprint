@@ -42,6 +42,8 @@ public final class BlueprintConfig {
 		public final ModConfigSpec.BooleanValue disableExperimentalSettingsScreen;
 		@ConfigKey("disable_slabfish_hats")
 		public final ModConfigSpec.BooleanValue disableSlabfishHats;
+		@ConfigKey("backport_item_model_fixes")
+		public final ModConfigSpec.BooleanValue backportItemModelFixes;
 
 		public final SlabfishSettings slabfishSettings;
 
@@ -65,6 +67,11 @@ public final class BlueprintConfig {
 					.comment("If no Slabfish hats should render at all, including on other players")
 					.translation(makeTranslation("disable_slabfish_hats"))
 					.define("disableSlabfishHats", false);
+
+			this.backportItemModelFixes = builder
+					.comment("If Blueprint should backport 1.21.11's fixes to ItemModelGenerator", "This primarily solves issues with overlay models, including trims")
+					.translation(makeTranslation("backport_item_model_fixes"))
+					.define("backportItemModelFixes", true);
 
 			this.slabfishSettings = new SlabfishSettings(builder);
 		}
