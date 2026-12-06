@@ -11,6 +11,7 @@ public class BlueprintItemTags {
 	@Deprecated(forRemoval = true)
 	public static final TagKey<Item> PUMPKINS = TagUtil.itemTag("c", "pumpkins");
 	public static final TagKey<Item> HORSE_ARMOR = TagUtil.itemTag("c", "horse_armor");
+	public static final TagKey<Item> MINECARTS = TagUtil.itemTag("c", "minecarts");
 
 	public static final TagKey<Item> LADDERS = TagUtil.itemTag("c", "ladders");
 

@@ -27,6 +27,7 @@ public class BlueprintItemTagsProvider extends ItemTagsProvider {
 		this.tag(MILK).addTag(Tags.Items.DRINKS_MILK);
 		this.tag(PUMPKINS).addTag(Tags.Items.PUMPKINS_NORMAL);
 		this.tag(HORSE_ARMOR).add(Items.LEATHER_HORSE_ARMOR, Items.IRON_HORSE_ARMOR, Items.GOLDEN_HORSE_ARMOR, Items.DIAMOND_HORSE_ARMOR);
+		this.tag(MINECARTS).add(Items.MINECART, Items.CHEST_MINECART, Items.FURNACE_MINECART, Items.HOPPER_MINECART, Items.TNT_MINECART);
 
 		this.copyWoodworksTags();
 		this.copy(BlueprintBlockTags.LEAF_PILES, LEAF_PILES);
