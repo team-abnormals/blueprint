@@ -35,7 +35,7 @@ public class SlabfishHatRenderLayer extends RenderLayer<AbstractClientPlayer, Pl
 
 	@Override
 	public void render(PoseStack stack, MultiBufferSource source, int packedLight, AbstractClientPlayer entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-		if (BlueprintConfig.CLIENT.disableSlabfishHats)
+		if (BlueprintConfig.CLIENT.disableSlabfishHats.get())
 			return;
 
 		RewardProperties properties = RewardHandler.getRewardProperties();

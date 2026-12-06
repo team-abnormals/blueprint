@@ -15,7 +15,7 @@ public final class WorldOpenFlowsMixin {
 
 	@Inject(method = "confirmWorldCreation", at = @At(value = "INVOKE_ASSIGN", target = "Lcom/mojang/serialization/Lifecycle;experimental()Lcom/mojang/serialization/Lifecycle;", remap = false), cancellable = true)
 	private static void confirmWorldCreation(Minecraft minecraft, CreateWorldScreen screen, Lifecycle lifecycle, Runnable loadWorld, boolean skipWarnings, CallbackInfo ci) {
-		if (BlueprintConfig.CLIENT.disableExperimentalSettingsScreen) {
+		if (BlueprintConfig.CLIENT.disableExperimentalSettingsScreen.get()) {
 			loadWorld.run();
 			ci.cancel();
 		}

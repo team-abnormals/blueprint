@@ -115,13 +115,6 @@ public final class Blueprint {
 		BlueprintConditionCodecs.CONDITION_CODECS.register(bus);
 		BlueprintLootConditions.LOOT_CONDITION_TYPES.register(bus);
 
-		bus.addListener((ModConfigEvent event) -> {
-			final ModConfig config = event.getConfig();
-			if (config.getSpec() == BlueprintConfig.CLIENT_SPEC) {
-				BlueprintConfig.CLIENT.load();
-			}
-		});
-
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			bus.addListener(EventPriority.NORMAL, false, RegisterColorHandlersEvent.Block.class, event -> {
 				ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();

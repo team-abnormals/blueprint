@@ -18,7 +18,7 @@ public abstract class CameraMixin {
 
 	@Inject(method = "setup", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setPosition(DDD)V", shift = At.Shift.AFTER))
 	private void shakeCamera(BlockGetter getter, Entity entity, boolean p_90578_, boolean p_90579_, float partialTicks, CallbackInfo info) {
-		double screenShakeScale = BlueprintConfig.CLIENT.screenShakeScale;
+		double screenShakeScale = BlueprintConfig.CLIENT.screenShakeScale.get();
 		if (screenShakeScale <= 0.0D) return;
 		ScreenShakeHandler shaker = ScreenShakeHandler.INSTANCE;
 		double x = shaker.getIntensityX(partialTicks), y = shaker.getIntensityY(partialTicks), z = shaker.getIntensityZ(partialTicks);

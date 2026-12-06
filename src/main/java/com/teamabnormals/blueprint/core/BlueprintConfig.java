@@ -35,52 +35,38 @@ public final class BlueprintConfig {
 	 */
 	public static final class Client {
 		@ConfigKey("screen_shake_scale")
-		public final ModConfigSpec.DoubleValue screenShakeScaleValue;
-		public double screenShakeScale;
+		public final ModConfigSpec.DoubleValue screenShakeScale;
 		@ConfigKey("max_screen_shakers")
-		public final ModConfigSpec.IntValue maxScreenShakersValue;
-		public int maxScreenShakers;
+		public final ModConfigSpec.IntValue maxScreenShakers;
 		@ConfigKey("disable_experimental_settings_screen")
-		public final ModConfigSpec.BooleanValue disableExperimentalSettingsScreenValue;
-		public boolean disableExperimentalSettingsScreen;
+		public final ModConfigSpec.BooleanValue disableExperimentalSettingsScreen;
 		@ConfigKey("disable_slabfish_hats")
-		public final ModConfigSpec.BooleanValue disableSlabfishHatsValue;
-		public boolean disableSlabfishHats;
+		public final ModConfigSpec.BooleanValue disableSlabfishHats;
 
 		public final SlabfishSettings slabfishSettings;
 
 		Client(ModConfigSpec.Builder builder) {
-			this.screenShakeScaleValue = builder
+			this.screenShakeScale = builder
 					.comment("Scale for screen shake effects")
 					.translation(makeTranslation("screen_shake_scale"))
 					.defineInRange("screenShakeScale", 1.0D, 0.0D, 1.0D);
 
-			this.maxScreenShakersValue = builder
+			this.maxScreenShakers = builder
 					.comment("Max amount of sources that can contribute to screen shaking, adjustable for performance and preference reasons. 0 will disable the addition of shake sources")
 					.translation(makeTranslation("max_screen_shakers"))
 					.defineInRange("maxScreenShakers", 256, 0, Integer.MAX_VALUE);
 
-			this.disableExperimentalSettingsScreenValue = builder
+			this.disableExperimentalSettingsScreen = builder
 					.comment("Determines if the experimental settings screen should be disabled")
 					.translation(makeTranslation("disable_experimental_settings_screen"))
 					.define("disableExperimentalSettingsScreen", true);
 
-			this.disableSlabfishHatsValue = builder
+			this.disableSlabfishHats = builder
 					.comment("If no Slabfish hats should render at all, including on other players")
 					.translation(makeTranslation("disable_slabfish_hats"))
 					.define("disableSlabfishHats", false);
 
 			this.slabfishSettings = new SlabfishSettings(builder);
-		}
-
-		/**
-		 * Caches some client config values.
-		 */
-		public void load() {
-			this.screenShakeScale = this.screenShakeScaleValue.get();
-			this.maxScreenShakers = this.maxScreenShakersValue.get();
-			this.disableExperimentalSettingsScreen = this.disableExperimentalSettingsScreenValue.get();
-			this.disableSlabfishHats = this.disableSlabfishHatsValue.get();
 		}
 	}
 

@@ -13,7 +13,7 @@ public final class PrimaryLevelDataMixin {
 
 	@Inject(method = "worldGenSettingsLifecycle", at = @At("HEAD"), cancellable = true)
 	private void forceStableLifecycle(CallbackInfoReturnable<Lifecycle> info) {
-		if (BlueprintConfig.CLIENT.disableExperimentalSettingsScreen) info.setReturnValue(Lifecycle.stable());
+		if (BlueprintConfig.CLIENT.disableExperimentalSettingsScreen.get()) info.setReturnValue(Lifecycle.stable());
 	}
 
 }

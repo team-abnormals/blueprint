@@ -68,7 +68,7 @@ public enum ScreenShakeHandler {
 	 */
 	public boolean addShakeSource(ShakeSource source) {
 		List<ShakeSource> sources = this.sources;
-		if (sources.size() >= BlueprintConfig.CLIENT.maxScreenShakers) return false;
+		if (sources.size() >= BlueprintConfig.CLIENT.maxScreenShakers.get()) return false;
 		sources.add(source);
 		return true;
 	}
