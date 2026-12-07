@@ -40,13 +40,15 @@ public class BlueprintRecipeProvider extends RecipeProvider {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_SEEDS, 4).requires(Tags.Items.PUMPKINS_NORMAL).unlockedBy("has_pumpkin", has(Tags.Items.PUMPKINS)).save(output);
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, Items.CHEST_MINECART).requires(BlueprintItemTags.CHESTS_ALLOWED_IN_VEHICLES).requires(Items.MINECART).unlockedBy("has_minecart", has(Items.MINECART)).save(output);
-		chestBoat(output, Items.ACACIA_CHEST_BOAT, Items.ACACIA_BOAT);
-		chestBoat(output, Items.BIRCH_CHEST_BOAT, Items.BIRCH_BOAT);
-		chestBoat(output, Items.DARK_OAK_CHEST_BOAT, Items.DARK_OAK_BOAT);
-		chestBoat(output, Items.JUNGLE_CHEST_BOAT, Items.JUNGLE_BOAT);
 		chestBoat(output, Items.OAK_CHEST_BOAT, Items.OAK_BOAT);
 		chestBoat(output, Items.SPRUCE_CHEST_BOAT, Items.SPRUCE_BOAT);
+		chestBoat(output, Items.BIRCH_CHEST_BOAT, Items.BIRCH_BOAT);
+		chestBoat(output, Items.JUNGLE_CHEST_BOAT, Items.JUNGLE_BOAT);
+		chestBoat(output, Items.ACACIA_CHEST_BOAT, Items.ACACIA_BOAT);
+		chestBoat(output, Items.DARK_OAK_CHEST_BOAT, Items.DARK_OAK_BOAT);
 		chestBoat(output, Items.MANGROVE_CHEST_BOAT, Items.MANGROVE_BOAT);
+		chestBoat(output, Items.CHERRY_CHEST_BOAT, Items.CHERRY_BOAT);
+		chestBoat(output, Items.BAMBOO_CHEST_RAFT, Items.BAMBOO_RAFT);
 	}
 
 	public static void foodCookingRecipes(RecipeOutput recipeOutput, ItemLike input, ItemLike output) {
