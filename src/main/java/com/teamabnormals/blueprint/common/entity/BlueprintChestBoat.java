@@ -24,6 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+@Deprecated(forRemoval = true) // Use NeoForge's enum extension for adding new boat types
 public class BlueprintChestBoat extends ChestBoat implements HasBlueprintBoatType {
 	private static final EntityDataAccessor<String> BOAT_TYPE = SynchedEntityData.defineId(BlueprintChestBoat.class, EntityDataSerializers.STRING);
 
@@ -135,5 +136,10 @@ public class BlueprintChestBoat extends ChestBoat implements HasBlueprintBoatTyp
 	@Override
 	public BlueprintBoatTypes.BlueprintBoatType getBoatType() {
 		return BlueprintBoatTypes.getType(ResourceLocation.parse(this.entityData.get(BOAT_TYPE)));
+	}
+
+	@Override
+	public void setBoatType(BlueprintBoatTypes.BlueprintBoatType boatType) {
+		this.setType(boatType.getName());
 	}
 }

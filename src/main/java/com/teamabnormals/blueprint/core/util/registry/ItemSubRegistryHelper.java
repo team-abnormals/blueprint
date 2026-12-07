@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -122,6 +123,7 @@ public class ItemSubRegistryHelper extends AbstractSubRegistryHelper<Item, Defer
 	 * @param raft  If the boats are rafts.
 	 * @return A {@link Pair} instance containing the boat item and the chest boat item.
 	 */
+	@Deprecated(forRemoval = true) // Use NeoForge's enum extension for adding new boat types
 	public Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> createBoatAndChestBoatItem(String wood, DeferredHolder<Block, ?> block, boolean raft) {
 		ResourceLocation name = ResourceLocation.fromNamespaceAndPath(this.parent.getModId(), wood);
 		DeferredItem<BlueprintBoatItem> boat = this.deferredRegister.register(wood + "_boat", () -> new BlueprintBoatItem(false, name, createSimpleItemProperty(1)));
@@ -137,7 +139,14 @@ public class ItemSubRegistryHelper extends AbstractSubRegistryHelper<Item, Defer
 	 * @param block The {@link Block} for the boat to drop.
 	 * @return A {@link Pair} instance containing the boat item and the chest boat item.
 	 */
+	@Deprecated(forRemoval = true) // Use NeoForge's enum extension for adding new boat types
 	public Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> createBoatAndChestBoatItem(String wood, DeferredHolder<Block, ?> block) {
 		return this.createBoatAndChestBoatItem(wood, block, false);
+	}
+
+	public Pair<DeferredItem<BoatItem>, DeferredItem<BoatItem>> createBoatAndChestBoatItem(String wood, Boat.Type type) {
+		DeferredItem<BoatItem> boat = this.deferredRegister.register(wood + "_boat", () -> new BoatItem(false, type, createSimpleItemProperty(1)));
+		DeferredItem<BoatItem> chestBoat = this.deferredRegister.register(wood + "_chest_boat", () -> new BoatItem(true, type, createSimpleItemProperty(1)));
+		return Pair.of(boat, chestBoat);
 	}
 }

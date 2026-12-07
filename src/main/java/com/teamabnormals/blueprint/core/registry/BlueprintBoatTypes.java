@@ -27,6 +27,7 @@ import java.util.function.Supplier;
  *
  * @author SmellyModder (Luke Tonon)
  */
+@Deprecated(forRemoval = true) // Use NeoForge's enum extension for adding new boat types
 public final class BlueprintBoatTypes {
 	public static final ResourceLocation UNDEFINED_BOAT_LOCATION = ResourceLocation.withDefaultNamespace("oak");
 	private static final Map<ResourceLocation, BlueprintBoatType> BOATS = new HashMap<>();
@@ -96,6 +97,7 @@ public final class BlueprintBoatTypes {
 	 *
 	 * @author SmellyModder (Luke Tonon)
 	 */
+	@Deprecated(forRemoval = true) // Use NeoForge's enum extension for adding new boat types
 	public static class BlueprintBoatType {
 		private final ResourceLocation name;
 		private final Supplier<Item> boat;

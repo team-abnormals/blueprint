@@ -36,6 +36,7 @@ import java.util.function.Predicate;
  *
  * @author SmellyModder (Luke Tonon)
  */
+@Deprecated(forRemoval = true) // Use NeoForge's enum extension for adding new boat types
 public class BlueprintBoatItem extends Item {
 	private static final Predicate<Entity> COLLISION_PREDICATE = EntitySelector.NO_SPECTATORS.and(Entity::isPickable);
 	private final boolean hasChest;

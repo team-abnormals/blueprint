@@ -31,6 +31,7 @@ import net.minecraft.world.phys.Vec3;
  *
  * @author SmellyModder (Luke Tonon)
  */
+@Deprecated(forRemoval = true) // Use NeoForge's enum extension for adding new boat types
 public class BlueprintBoat extends Boat implements HasBlueprintBoatType {
 	private static final EntityDataAccessor<String> BOAT_TYPE = SynchedEntityData.defineId(BlueprintBoat.class, EntityDataSerializers.STRING);
 
@@ -146,5 +147,10 @@ public class BlueprintBoat extends Boat implements HasBlueprintBoatType {
 	@Override
 	public BlueprintBoatTypes.BlueprintBoatType getBoatType() {
 		return BlueprintBoatTypes.getType(ResourceLocation.parse(this.entityData.get(BOAT_TYPE)));
+	}
+
+	@Override
+	public void setBoatType(BlueprintBoatTypes.BlueprintBoatType boatType) {
+		this.setType(boatType.getName());
 	}
 }
