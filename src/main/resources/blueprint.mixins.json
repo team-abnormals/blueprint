@@ -10,6 +10,7 @@
     "DedicatedServerMixin",
     "EntityMixin",
     "FallingBlockEntityMixin",
+    "FeatureMixin",
     "FluidInvokerMixin",
     "GameTestServerMixin",
     "MinecraftServerMixin",

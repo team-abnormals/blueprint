@@ -7,7 +7,6 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.level.dimension.LevelStem;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
@@ -29,6 +28,7 @@ public class BlueprintDataMapProvider extends DataMapProvider {
 				.add(BlueprintItemTags.WOODEN_BOOKSHELVES, new FurnaceFuel(300), false)
 				.add(BlueprintItemTags.WOODEN_CHISELED_BOOKSHELVES, new FurnaceFuel(300), false)
 				.add(BlueprintItemTags.WOODEN_BOARDS, new FurnaceFuel(300), false)
+				.add(BlueprintItemTags.WOODEN_CABINETS, new FurnaceFuel(300), false)
 				.add(BlueprintItemTags.LARGE_BOATS, new FurnaceFuel(2400), false)
 				.remove(ItemTags.NON_FLAMMABLE_WOOD);
 

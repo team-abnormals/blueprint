@@ -1,6 +1,4 @@
-* Deprecated BlueprintBoat, BlueprintChestBoat, BlueprintBoatType, and more in favor of using NeoForge's Boat.Type enum extension
-* Fixed Bamboo Raft with Chest and Cherry Boat with Chest not having the updated `#c:chests/allowed_in_vehicles` item tag
-* Added `#c:minecarts` item tag
-* Backported some item model fixes from 1.21.11
-  * This helps with the rendering of dynamic item models and fixes a bug with trimmed armor rendering
-  * This can be disabled in the config if it causes any problems
+* Backported `#minecraft:cannot_replace_below_tree_trunk` tag and functionality, for better controlling what blocks under trees get replaced with dirt
+* Set the CreativeModeTabContentsPopulator setup event to run on LOW event priority, to better allow modifying mods tabs (but you can still use LOWEST if you need to do further modification via the event)
+* Streamlined some of WoodSetProperties
+* Added CompatUtil, to ease some repeated constants among the mods we add compatibility for

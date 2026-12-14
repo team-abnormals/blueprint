@@ -10,10 +10,10 @@ import java.util.EnumSet;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
-import static java.lang.Character.isWhitespace;
-import static org.objectweb.asm.Opcodes.*;
 import static com.teamabnormals.blueprint.common.remolder.data.DataType.*;
 import static com.teamabnormals.blueprint.common.remolder.data.DataVisitors.*;
+import static java.lang.Character.isWhitespace;
+import static org.objectweb.asm.Opcodes.*;
 
 public final class DataExpression {
 	private static final char ESCAPE_CHARACTER = '\\';

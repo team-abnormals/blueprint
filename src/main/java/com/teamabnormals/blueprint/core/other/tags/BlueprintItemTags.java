@@ -30,6 +30,11 @@ public class BlueprintItemTags {
 	public static final TagKey<Item> FURNACE_BOATS = TagUtil.itemTag("boatload", "furnace_boats");
 	public static final TagKey<Item> LARGE_BOATS = TagUtil.itemTag("boatload", "large_boats");
 
+	public static final TagKey<Item> WOODEN_SHELVES = TagUtil.itemTag("minecraft", "wooden_shelves");
+	public static final TagKey<Item> WOODEN_CABINETS = TagUtil.itemTag("farmersdelight", "cabinets/wooden");
+	public static final TagKey<Item> KNIVES = TagUtil.itemTag("farmersdelight", "tools/knives");
+	public static final TagKey<Item> TOOLS_KNIFE = TagUtil.itemTag("c", "tools/knife");
+
 	private static TagKey<Item> itemTag(String name) {
 		return TagUtil.itemTag(Blueprint.MOD_ID, name);
 	}

@@ -21,6 +21,9 @@
     "#boatload:large_boats": {
       "burn_time": 2400
     },
+    "#farmersdelight:cabinets/wooden": {
+      "burn_time": 300
+    },
     "#woodworks:wooden_boards": {
       "burn_time": 300
     }

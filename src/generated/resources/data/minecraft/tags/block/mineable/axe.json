@@ -6,6 +6,7 @@
     "#blueprint:wooden_beehives",
     "#blueprint:wooden_chiseled_bookshelves",
     "#blueprint:wooden_chests",
-    "#blueprint:wooden_trapped_chests"
+    "#blueprint:wooden_trapped_chests",
+    "#farmersdelight:cabinets/wooden"
   ]
 }

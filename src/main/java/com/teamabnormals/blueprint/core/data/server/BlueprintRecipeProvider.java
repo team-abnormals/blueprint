@@ -1,6 +1,7 @@
 package com.teamabnormals.blueprint.core.data.server;
 
 import com.teamabnormals.blueprint.core.other.tags.BlueprintItemTags;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
@@ -8,8 +9,6 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.vehicle.Boat;
-import net.minecraft.world.entity.vehicle.Boat.Type;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -18,14 +17,18 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import javax.annotation.Nullable;
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class BlueprintRecipeProvider extends RecipeProvider {
+	public static final ModLoadedCondition BOATLOADED = new ModLoadedCondition(CompatUtil.BOATLOAD);
+	public static final ModLoadedCondition WOODWORKS_LOADED = new ModLoadedCondition(CompatUtil.WOODWORKS);
+	public static final ModLoadedCondition FARMERS_DELIGHT_LOADED = new ModLoadedCondition(CompatUtil.FARMERS_DELIGHT);
+	public static final ModLoadedCondition VANILLA_BACKPORT_LOADED = new ModLoadedCondition(CompatUtil.VANILLA_BACKPORT);
+
 	private final String modid;
 
 	public BlueprintRecipeProvider(String modid, PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
@@ -182,6 +185,14 @@ public class BlueprintRecipeProvider extends RecipeProvider {
 	public static void trimRecipes(RecipeOutput output, ItemLike item, ItemLike copyItem) {
 		trimSmithing(output, item);
 		copySmithingTemplate(output, item, copyItem);
+	}
+
+	public static void cabinet(RecipeOutput output, ItemLike block, ItemLike slab, ItemLike trapdoor) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, block).pattern("___").pattern("D D").pattern("___").define('_', slab).define('D', trapdoor).unlockedBy(getHasName(trapdoor), has(trapdoor)).group("fd_cabinet").save(output.withConditions(FARMERS_DELIGHT_LOADED));
+	}
+
+	public static void shelf(RecipeOutput output, ItemLike shelf, ItemLike material) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, shelf, 6).define('#', material).pattern("###").pattern("   ").pattern("###").group("shelf").unlockedBy(getHasName(material), has(material)).save(output.withConditions(VANILLA_BACKPORT_LOADED));
 	}
 
 	public static void generateRecipes(RecipeOutput output, BlockFamily family) {

@@ -4,6 +4,7 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
+import com.teamabnormals.blueprint.core.other.tags.BlueprintBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -124,7 +125,7 @@ public abstract class BlueprintTreeFeature extends Feature<TreeConfiguration> {
 	}
 
 	public static boolean isDirt(LevelSimulatedReader level, BlockPos pos) {
-		return level.isStateAtPosition(pos, state -> Feature.isDirt(state) && !state.is(Blocks.GRASS_BLOCK) && !state.is(Blocks.MYCELIUM));
+		return level.isStateAtPosition(pos, state -> state.is(BlueprintBlockTags.CANNOT_REPLACE_BELOW_TREE_TRUNK));
 	}
 
 	public record TreeInfo(FeaturePlaceContext<TreeConfiguration> context, HashMap<BlockPos, BlockState> logMap, HashMap<BlockPos, BlockState> foliageMap) {

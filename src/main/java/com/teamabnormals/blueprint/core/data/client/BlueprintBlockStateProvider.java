@@ -118,10 +118,48 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 	}
 
 	public void slabBlock(Block block, Block slab) {
+		this.slabBlock(block, slab, false);
+	}
+
+	public void doubleSlabBlock(Block block, Block slab) {
+		this.slabBlock(block, slab, true);
+	}
+
+	public void slabBlock(Block block, Block slab, boolean isDouble) {
 		if (slab instanceof SlabBlock slabBlock) {
-			this.slabBlock(slabBlock, blockTexture(block), blockTexture(block));
+			ResourceLocation texture = blockTexture(block);
+			if (isDouble) {
+				ResourceLocation side = blockTexture(slab);
+				ResourceLocation full = blockTexture(block);
+				this.slabBlock(slabBlock, side, full, full);
+			} else {
+				this.slabBlock(slabBlock, texture, texture);
+			}
+
 			this.blockItem(slab);
 		}
+	}
+
+	public void slabBlock(Block slabBlock, ResourceLocation side, ResourceLocation bottom, ResourceLocation top) {
+		String modelName = fullName(slabBlock);
+		ModelFile model = bottom.equals(top) ? models().cubeColumn(name(slabBlock) + "_double", side, top) : models().cubeBottomTop(name(slabBlock) + "_double", side, bottom, top);
+		this.slabBlock((SlabBlock) slabBlock, models().slab(modelName, side, bottom, top), models().slabTop(modelName + "_top", side, bottom, top), model);
+	}
+
+	public void vanillaSlabBlock(Block slab, ResourceLocation bottom, ResourceLocation top) {
+		this.slabBlock(slab, this.modLoc("block/" + BuiltInRegistries.BLOCK.getKey(slab).getPath()), bottom, top);
+	}
+
+	public void vanillaSlabBlock(Block block, Block slab) {
+		this.vanillaSlabBlock(block, slab, "", "");
+	}
+
+	public void vanillaSlabBlock(Block block, Block slab, String bottomSuffix, String topSuffix) {
+		this.vanillaSlabBlock(slab, blockTexture(block).withSuffix(bottomSuffix), blockTexture(block).withSuffix(topSuffix));
+	}
+
+	public void vanillaSlabBlock(Block slab, String texture) {
+		this.vanillaSlabBlock(slab, ResourceLocation.parse("block/" + texture), ResourceLocation.parse("block/" + texture));
 	}
 
 	public void stairsBlock(Block block, Block stairs) {
@@ -150,10 +188,18 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 		this.baseBlocks(block, stairs, slab, null);
 	}
 
+	public void baseBlocks(Block block, Block stairs, Block slab, boolean isDoubleSlab) {
+		this.baseBlocks(block, stairs, slab, null, isDoubleSlab);
+	}
+
 	public void baseBlocks(Block block, Block stairs, Block slab, Block wall) {
+		this.baseBlocks(block, stairs, slab, wall, false);
+	}
+
+	public void baseBlocks(Block block, Block stairs, Block slab, Block wall, boolean isDoubleSlab) {
 		this.block(block);
 		this.stairsBlock(block, stairs);
-		this.slabBlock(block, slab);
+		this.slabBlock(block, slab, isDoubleSlab);
 		this.wallBlock(block, wall);
 	}
 
@@ -571,6 +617,63 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 		this.blockItem(thatchSlab);
 	}
 
+	public void cabinetBlock(DeferredHolder<Block, ?> cabinet) {
+		Block block = cabinet.get();
+		ResourceLocation name = blockTexture(block);
+		ModelFile cabinetModel = models().orientable(name(block), suffix(name, "_side"), suffix(name, "_front"), suffix(name, "_top"));
+		ModelFile cabinetOpenModel = models().orientable(name(block) + "_open", suffix(name, "_side"), suffix(name, "_front_open"), suffix(name, "_top"));
+		this.cabinetBlock(block, cabinetModel, cabinetOpenModel);
+		this.blockItem(cabinet);
+	}
+
+	public void cabinetBlock(Block block, ModelFile cabinet, ModelFile cabinetOpen) {
+		this.getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+				.modelFile(state.getValue(BlockStateProperties.OPEN) ? cabinetOpen : cabinet)
+				.rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
+				.build());
+	}
+
+	public void shelfBlock(DeferredBlock<Block> shelf, DeferredBlock<Block> strippedLog) {
+		ResourceLocation texture = blockTexture(shelf.get());
+		ResourceLocation particle = blockTexture(strippedLog.get());
+
+		MultiPartBlockStateBuilder builder = getMultipartBuilder(shelf.get());
+
+		addShelfPart(builder, shelf, "template_shelf_body", texture, particle, null, null);
+		addShelfPart(builder, shelf, "template_shelf_unpowered", texture, particle, false, null);
+		addShelfPart(builder, shelf, "template_shelf_unconnected", texture, particle, true, "unconnected");
+		addShelfPart(builder, shelf, "template_shelf_left", texture, particle, true, "left");
+		addShelfPart(builder, shelf, "template_shelf_center", texture, particle, true, "center");
+		addShelfPart(builder, shelf, "template_shelf_right", texture, particle, true, "right");
+		ModelFile inventory = shelfModel(shelf, "template_shelf_inventory", texture, particle);
+
+		this.itemModels().withExistingParent(name(shelf.get()), inventory.getLocation());
+	}
+
+	public void addShelfPart(MultiPartBlockStateBuilder builder, DeferredBlock<Block> shelf, String template, ResourceLocation texture, ResourceLocation particle, Boolean powered, String sideChain) {
+		ModelFile model = shelfModel(shelf, template, texture, particle);
+		for (Direction direction : Direction.Plane.HORIZONTAL) {
+			MultiPartBlockStateBuilder.PartBuilder part = builder.part().modelFile(model).rotationY(((int) direction.toYRot() + 180) % 360).addModel();
+			part.condition(BlockStateProperties.HORIZONTAL_FACING, direction);
+			if (powered != null) {
+				part.condition(BlockStateProperties.POWERED, powered);
+			}
+
+			if (sideChain != null) {
+				Property<?> property = shelf.get().getStateDefinition().getProperty("side_chain");
+				addSideChainCondition(part, property, sideChain);
+			}
+		}
+	}
+
+	public static <T extends Comparable<T>> void addSideChainCondition(MultiPartBlockStateBuilder.PartBuilder part, Property<T> property, String value) {
+		part.condition(property, property.getValue(value).orElseThrow());
+	}
+
+	public ModelFile shelfModel(DeferredBlock<Block> shelf, String template, ResourceLocation texture, ResourceLocation particle) {
+		return models().withExistingParent(name(shelf.get()) + template.replace("template", ""), mcLoc("block/" + template)).texture("all", texture).texture("particle", particle);
+	}
+
 	public ModelFile particle(Block block, ResourceLocation texture) {
 		return this.models().getBuilder(name(block)).texture("particle", texture);
 	}
@@ -581,6 +684,10 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 
 	public static String name(Block block) {
 		return BuiltInRegistries.BLOCK.getKey(block).getPath();
+	}
+
+	public static String fullName(Block block) {
+		return BuiltInRegistries.BLOCK.getKey(block).toString();
 	}
 
 	public static ResourceLocation prefix(String prefix, ResourceLocation rl) {
@@ -608,9 +715,13 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 	}
 
 	public void blockFamily(BlockFamily family) {
+		this.blockFamily(family, false);
+	}
+
+	public void blockFamily(BlockFamily family, boolean isDoubleSlab) {
 		Block block = family.getBaseBlock();
 
-		this.baseBlocks(block, family.get(Variant.STAIRS), family.get(Variant.SLAB), family.get(Variant.WALL));
+		this.baseBlocks(block, family.get(Variant.STAIRS), family.get(Variant.SLAB), family.get(Variant.WALL), isDoubleSlab);
 		this.fenceBlocks(block, family.get(Variant.FENCE), family.get(Variant.FENCE_GATE));
 		this.doorBlocks(family.get(Variant.DOOR), family.get(Variant.TRAPDOOR));
 		this.signBlocks(block, family.get(Variant.SIGN), family.get(Variant.WALL_SIGN));
@@ -622,5 +733,14 @@ public abstract class BlueprintBlockStateProvider extends BlockStateProvider {
 		if (family.get(Variant.PRESSURE_PLATE) instanceof BasePressurePlateBlock pressurePlate) {
 			this.pressurePlateBlock(block, pressurePlate);
 		}
+	}
+
+	public void blockFamilyWithChiseled(BlockFamily family) {
+		this.blockFamilyWithChiseled(family, false);
+	}
+
+	public void blockFamilyWithChiseled(BlockFamily family, boolean isDoubleSlab) {
+		this.blockFamily(family, isDoubleSlab);
+		this.block(family.get(Variant.CHISELED));
 	}
 }

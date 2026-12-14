@@ -1,8 +1,10 @@
 package com.teamabnormals.blueprint.core.util.item;
 
+import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import it.unimi.dsi.fastutil.objects.ObjectSortedSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +18,8 @@ import java.util.TreeMap;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+
+import static net.minecraft.world.item.crafting.Ingredient.of;
 
 /**
  * Manager class for registering concise and handy ways of adding Item Stacks to Creative Tabs.
@@ -350,7 +354,7 @@ public final class CreativeModeTabContentsPopulator {
 		}
 
 		@SuppressWarnings("unchecked")
-		private static Supplier<ItemStack>[] convertItemLikesToStacks(Supplier<? extends ItemLike>... items) {
+		public static Supplier<ItemStack>[] convertItemLikesToStacks(Supplier<? extends ItemLike>... items) {
 			int length = items.length;
 			Supplier<ItemStack>[] newItems = new Supplier[length];
 			for (int i = 0; i < length; i++) {
@@ -358,6 +362,18 @@ public final class CreativeModeTabContentsPopulator {
 				newItems[i] = () -> new ItemStack(items[finalI].get());
 			}
 			return newItems;
+		}
+
+		public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
+			return stack -> of(item).test(stack) && BlockSubRegistryHelper.areModsLoaded(modids);
+		}
+
+		public static Predicate<ItemStack> ofID(ResourceLocation location, String... modids) {
+			return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) && of(BuiltInRegistries.ITEM.get(location)).test(stack));
+		}
+
+		public static Predicate<ItemStack> ofID(ResourceLocation location, ItemLike fallback, String... modids) {
+			return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) ? of(BuiltInRegistries.ITEM.get(location)) : of(fallback)).test(stack);
 		}
 	}
 }

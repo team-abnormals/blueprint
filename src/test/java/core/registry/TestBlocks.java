@@ -39,7 +39,7 @@ public final class TestBlocks {
 
 	public static final DeferredBlock<Block> BLOCK = HELPER.createBlock("block", () -> new Block(Block.Properties.ofFullCopy(Blocks.DIRT)));
 	public static final Pair<DeferredBlock<BlueprintStandingSignBlock>, DeferredBlock<BlueprintWallSignBlock>> SIGNS = HELPER.createSignBlock("test", TEST_WOOD_TYPE, TEST_WOOD_SET.sign());
-	public static final Pair<DeferredBlock<BlueprintCeilingHangingSignBlock>, DeferredBlock<BlueprintWallHangingSignBlock>> HANGING_SIGNS = HELPER.createHangingSignBlock("test", TEST_WOOD_TYPE, TEST_WOOD_SET.hangingSign());
+	public static final Pair<DeferredBlock<BlueprintCeilingHangingSignBlock>, DeferredBlock<BlueprintWallHangingSignBlock>> HANGING_SIGNS = HELPER.createHangingSignBlock("test", TEST_WOOD_TYPE, TEST_WOOD_SET.sign());
 
 	public static final DeferredBlock<BlueprintChestBlock> EXAMPLE_CHEST = HELPER.createChestBlock("test", TEST_WOOD_SET.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> EXAMPLE_TRAPPED_CHEST = HELPER.createTrappedChestBlock("test", TEST_WOOD_SET.chest());

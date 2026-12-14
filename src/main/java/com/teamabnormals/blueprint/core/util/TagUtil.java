@@ -70,6 +70,7 @@ public final class TagUtil {
 		return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(modid, name));
 	}
 
+	@Deprecated(forRemoval = true)
 	public static boolean isTagged(Holder<Biome> biome, TagKey<Biome> tagKey) {
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server == null) return false;

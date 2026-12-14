@@ -25,7 +25,6 @@ import java.util.Optional;
 
 import static com.teamabnormals.blueprint.common.remolder.RemolderTypes.*;
 import static com.teamabnormals.blueprint.common.remolder.data.DynamicReference.*;
-import static com.teamabnormals.blueprint.common.remolder.data.DynamicReference.parse;
 
 /**
  * Utility class for creating {@link Remolder} instances for modifying advancements.

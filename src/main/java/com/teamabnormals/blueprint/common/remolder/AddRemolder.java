@@ -2,7 +2,9 @@ package com.teamabnormals.blueprint.common.remolder;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.teamabnormals.blueprint.common.remolder.data.*;
+import com.teamabnormals.blueprint.common.remolder.data.DynamicReference;
+import com.teamabnormals.blueprint.common.remolder.data.EncapsulatedDataVisitor;
+import com.teamabnormals.blueprint.common.remolder.data.Molding;
 
 /**
  * A {@link Remolder} implementation for adding new abstract data.

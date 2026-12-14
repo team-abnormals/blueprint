@@ -1,7 +1,5 @@
 package com.teamabnormals.blueprint.core;
 
-import com.electronwill.nightconfig.core.CommentedConfig;
-import com.electronwill.nightconfig.toml.TomlFormat;
 import com.teamabnormals.blueprint.core.annotations.ConfigKey;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;

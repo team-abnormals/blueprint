@@ -12,8 +12,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.function.Predicate;
 
-import static org.objectweb.asm.Opcodes.*;
 import static com.teamabnormals.blueprint.common.remolder.data.VariableDataVisitor.*;
+import static org.objectweb.asm.Opcodes.*;
 
 /**
  * A {@link ClassLoader} subclass that compiles {@link Remolding} instances from {@link Remolder} instances.

@@ -6,7 +6,6 @@ import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 
 import javax.annotation.Nullable;
-
 import java.util.Iterator;
 
 import static com.teamabnormals.blueprint.common.remolder.data.DataType.*;

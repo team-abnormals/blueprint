@@ -21,6 +21,8 @@ public class BlueprintBlockTagsProvider extends BlockTagsProvider {
 	@SuppressWarnings("unchecked")
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
+		this.tag(CANNOT_REPLACE_BELOW_TREE_TRUNK).add(Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.MOSS_BLOCK).addTag(BlockTags.SAND);
+
 		this.tag(ATTACHES_BLOCKS_TO_PISTONS).add(Blocks.SLIME_BLOCK, Blocks.HONEY_BLOCK);
 		this.tag(NOTE_BLOCK_TOP_INSTRUMENTS);
 
@@ -30,11 +32,14 @@ public class BlueprintBlockTagsProvider extends BlockTagsProvider {
 		this.tag(WOODEN_LADDERS).add(Blocks.LADDER);
 		this.tag(WOODEN_BOOKSHELVES).add(Blocks.BOOKSHELF);
 		this.tag(WOODEN_CHISELED_BOOKSHELVES).add(Blocks.CHISELED_BOOKSHELF);
+		this.tag(WOODEN_SHELVES);
+		this.tag(WOODEN_CABINETS);
 
 		this.tag(WOODEN_BOARDS);
 		this.tag(LEAF_PILES);
+		this.tag(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).addTag(LEAF_PILES);
 
-		this.tag(BlockTags.MINEABLE_WITH_AXE).addTags(WOODEN_BOARDS, WOODEN_BOOKSHELVES, WOODEN_LADDERS, WOODEN_BEEHIVES, WOODEN_CHISELED_BOOKSHELVES, WOODEN_CHESTS, WOODEN_TRAPPED_CHESTS);
+		this.tag(BlockTags.MINEABLE_WITH_AXE).addTags(WOODEN_BOARDS, WOODEN_BOOKSHELVES, WOODEN_LADDERS, WOODEN_BEEHIVES, WOODEN_CHISELED_BOOKSHELVES, WOODEN_CHESTS, WOODEN_TRAPPED_CHESTS, WOODEN_CABINETS);
 		this.tag(BlockTags.MINEABLE_WITH_HOE).addTag(LEAF_PILES);
 		this.tag(BlockTags.BEEHIVES).addTag(WOODEN_BEEHIVES);
 		this.tag(BlockTags.CLIMBABLE).addTag(WOODEN_LADDERS);

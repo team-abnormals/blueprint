@@ -80,7 +80,7 @@ public final class PropertyUtil {
 		return entity == EntityType.OCELOT || entity == EntityType.PARROT;
 	}
 
-	public record WoodSetProperties(MapColor woodColor, MapColor barkColor, MapColor leavesColor, Consumer<BlockBehaviour.Properties> basePropertiesConsumer, SoundType sound, SoundType logSound, SoundType leavesSound, SoundType chiseledBookshelfSound, NoteBlockInstrument instrument) {
+	public record WoodSetProperties(MapColor woodColor, MapColor barkColor, MapColor leavesColor, Consumer<BlockBehaviour.Properties> basePropertiesConsumer, SoundType sound, SoundType logSound, SoundType leavesSound, SoundType chiseledBookshelfSound, SoundType shelfSound, NoteBlockInstrument instrument) {
 
 		public static Builder builder(MapColor woodColor, MapColor barkColor) {
 			return new Builder(woodColor, barkColor);
@@ -107,15 +107,11 @@ public final class PropertyUtil {
 		}
 
 		public BlockBehaviour.Properties pressurePlate() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).forceSolidOn().instrument(this.instrument).noCollission().strength(0.5F).sound(this.sound).pushReaction(PushReaction.DESTROY);
+			return this.planks().forceSolidOn().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY);
 		}
 
 		public BlockBehaviour.Properties trapdoor() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).instrument(this.instrument).strength(3.0F).noOcclusion().isValidSpawn(PropertyUtil::never).sound(this.sound);
+			return this.planks().strength(3.0F).noOcclusion().isValidSpawn(PropertyUtil::never);
 		}
 
 		public BlockBehaviour.Properties button() {
@@ -123,27 +119,23 @@ public final class PropertyUtil {
 		}
 
 		public BlockBehaviour.Properties door() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).instrument(this.instrument).strength(3.0F).noOcclusion().sound(this.sound).pushReaction(PushReaction.DESTROY);
+			return this.planks().strength(3.0F).noOcclusion().pushReaction(PushReaction.DESTROY);
 		}
 
 		public BlockBehaviour.Properties beehive() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).instrument(this.instrument).strength(0.6F).sound(this.sound);
+			return this.planks().strength(0.6F);
 		}
 
 		public BlockBehaviour.Properties bookshelf() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).instrument(this.instrument).strength(1.5F).sound(this.sound);
+			return this.planks().strength(1.5F);
 		}
 
 		public BlockBehaviour.Properties chiseledBookshelf() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).instrument(this.instrument).strength(1.5F).sound(this.chiseledBookshelfSound);
+			return this.bookshelf().sound(this.chiseledBookshelfSound);
+		}
+
+		public BlockBehaviour.Properties shelf() {
+			return this.planks().sound(this.shelfSound);
 		}
 
 		public BlockBehaviour.Properties ladder() {
@@ -155,37 +147,32 @@ public final class PropertyUtil {
 		}
 
 		public BlockBehaviour.Properties chest() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).instrument(this.instrument).strength(2.5F).sound(this.sound);
+			return this.planks().strength(2.5F);
 		}
 
 		public BlockBehaviour.Properties sign() {
 			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
 			this.basePropertiesConsumer.accept(properties);
-			return BlockBehaviour.Properties.of().mapColor(this.woodColor).forceSolidOn().instrument(this.instrument).noCollission().strength(1.0F);
+			return properties.mapColor(this.woodColor).forceSolidOn().instrument(this.instrument).noCollission().strength(1.0F);
 		}
 
+		@Deprecated
 		public BlockBehaviour.Properties hangingSign() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).forceSolidOn().instrument(this.instrument).noCollission().strength(1.0F);
+			return this.sign();
 		}
 
 		public BlockBehaviour.Properties leafPile() {
 			return BlockBehaviour.Properties.of().mapColor(this.leavesColor).replaceable().noCollission().strength(0.2F).sound(this.leavesSound).ignitedByLava().pushReaction(PushReaction.DESTROY);
 		}
 
-		@Deprecated
+		@Deprecated(forRemoval = true)
 		public BlockBehaviour.Properties leafCarpet() {
 			return BlockBehaviour.Properties.of().mapColor(this.leavesColor).noCollission().strength(0.0F).sound(this.leavesSound).noOcclusion().ignitedByLava();
 		}
 
-		@Deprecated
+		@Deprecated(forRemoval = true)
 		public BlockBehaviour.Properties post() {
-			BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-			this.basePropertiesConsumer.accept(properties);
-			return properties.mapColor(this.woodColor).instrument(this.instrument).strength(2.0F, 3.0F).sound(this.logSound);
+			return this.planks().strength(2.0F, 3.0F).sound(this.logSound);
 		}
 
 		public static final class Builder {
@@ -197,6 +184,7 @@ public final class PropertyUtil {
 			private SoundType logSound = SoundType.WOOD;
 			private SoundType leavesSound = SoundType.GRASS;
 			private SoundType chiseledBookshelfSound = SoundType.CHISELED_BOOKSHELF;
+			private SoundType shelfSound = SoundType.CHISELED_BOOKSHELF;
 			private NoteBlockInstrument instrument = NoteBlockInstrument.BASS;
 
 			private Builder(MapColor woodColor, MapColor barkColor) {
@@ -239,13 +227,18 @@ public final class PropertyUtil {
 				return this;
 			}
 
+			public Builder shelfSound(SoundType soundType) {
+				this.shelfSound = soundType;
+				return this;
+			}
+
 			public Builder instrument(NoteBlockInstrument instrument) {
 				this.instrument = instrument;
 				return this;
 			}
 
 			public WoodSetProperties build() {
-				return new WoodSetProperties(this.barkColor, this.woodColor, this.leavesColor, this.basePropertiesConsumer, this.sound, this.logSound, this.leavesSound, this.chiseledBookshelfSound, this.instrument);
+				return new WoodSetProperties(this.barkColor, this.woodColor, this.leavesColor, this.basePropertiesConsumer, this.sound, this.logSound, this.leavesSound, this.chiseledBookshelfSound, this.shelfSound, this.instrument);
 			}
 		}
 	}

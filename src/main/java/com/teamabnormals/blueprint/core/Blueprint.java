@@ -31,6 +31,7 @@ import com.teamabnormals.blueprint.core.data.server.tags.BlueprintPoiTypeTagsPro
 import com.teamabnormals.blueprint.core.endimator.EndimationLoader;
 import com.teamabnormals.blueprint.core.other.BlueprintEvents;
 import com.teamabnormals.blueprint.core.registry.*;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.DataUtil;
 import com.teamabnormals.blueprint.core.util.NetworkUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
@@ -130,7 +131,7 @@ public final class Blueprint {
 			bus.addListener(this::registerLayerDefinitions);
 			bus.addListener(this::rendererSetup);
 			bus.addListener(BlueprintTrims::onModelsBaked);
-			bus.addListener(CreativeModeTabContentsPopulator::onBuildCreativeModeTabContents);
+			bus.addListener(EventPriority.LOW, CreativeModeTabContentsPopulator::onBuildCreativeModeTabContents);
 			bus.addListener(BlueprintSplashManager::onRegisterClientReloadListeners);
 			bus.addListener(RewardHandler::clientSetup);
 			bus.addListener(RewardHandler::addLayers);

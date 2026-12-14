@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:podzol",
+    "minecraft:moss_block",
+    "#minecraft:sand"
+  ]
+}
