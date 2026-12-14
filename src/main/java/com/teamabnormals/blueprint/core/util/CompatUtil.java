@@ -30,6 +30,7 @@ public final class CompatUtil {
 	/**
 	 * Wood-variant items often insert before their respective bamboo variant during Creative Mode Tab insertion and are thus reused across many mods
 	 */
+	public static final ResourceLocation AZALEA_LEAF_PILE = ResourceLocation.fromNamespaceAndPath(WOODWORKS, "azalea_leaf_pile");
 	public static final ResourceLocation BAMBOO_LADDER = ResourceLocation.fromNamespaceAndPath(WOODWORKS, "bamboo_ladder");
 	public static final ResourceLocation BAMBOO_BEEHIVE = ResourceLocation.fromNamespaceAndPath(WOODWORKS, "bamboo_beehive");
 	public static final ResourceLocation BAMBOO_BOOKSHELF = ResourceLocation.fromNamespaceAndPath(WOODWORKS, "bamboo_bookshelf");
