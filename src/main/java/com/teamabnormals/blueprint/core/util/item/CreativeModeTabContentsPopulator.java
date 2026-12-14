@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.ItemLike;
@@ -183,7 +184,9 @@ public final class CreativeModeTabContentsPopulator {
 				if (predicate.test(stack)) {
 					for (Supplier<ItemStack> item : items) {
 						ItemStack itemValue = item.get();
-						event.insertAfter(stack, itemValue, visibility);
+						if (tryInsert(event, stack, itemValue, visibility)) {
+							event.insertAfter(stack, itemValue, visibility);
+						}
 						stack = itemValue;
 					}
 					return;
@@ -223,12 +226,28 @@ public final class CreativeModeTabContentsPopulator {
 			return this.addStacksAfter(predicate, convertItemLikesToStacks(items));
 		}
 
+		public static boolean tryInsert(BuildCreativeModeTabContentsEvent event, ItemStack existingEntry, ItemStack newEntry, TabVisibility visibility) {
+			if (visibility == TabVisibility.PARENT_TAB_ONLY || visibility == TabVisibility.PARENT_AND_SEARCH_TABS) {
+				if (!event.getParentEntries().contains(existingEntry) || event.getParentEntries().contains(newEntry)) {
+					return false;
+				}
+			}
+			if (visibility == TabVisibility.SEARCH_TAB_ONLY || visibility == TabVisibility.PARENT_AND_SEARCH_TABS) {
+				if (!event.getSearchEntries().contains(existingEntry) || event.getSearchEntries().contains(newEntry)) {
+					return false;
+				}
+			}
+			return true;
+		}
+
 		@SafeVarargs
 		private static void addStacksBefore(BuildCreativeModeTabContentsEvent event, CreativeModeTab.TabVisibility visibility, ObjectSortedSet<ItemStack> entries, Predicate<ItemStack> predicate, Supplier<ItemStack>... items) {
 			for (var stack : entries) {
 				if (predicate.test(stack)) {
 					for (Supplier<ItemStack> item : items) {
-						event.insertBefore(stack, item.get(), visibility);
+						if (tryInsert(event, stack, item.get(), visibility)) {
+							event.insertBefore(stack, item.get(), visibility);
+						}
 					}
 					return;
 				}

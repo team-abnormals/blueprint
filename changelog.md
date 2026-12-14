@@ -1,2 +1,1 @@
-* Fixed a tag being copied unnecessarily
-* Added a string reference to CompatUtil
+* CreativeModeTabContentsPopulator's `addStacksBefore` and `addStacksAfter` now check to make sure the parent is present in the tab and that the item being added is not already present
