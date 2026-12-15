@@ -304,7 +304,7 @@ public final class CreativeModeTabContentsPopulator {
 				ItemStack stack = supplier.get();
 				var key = BuiltInRegistries.ITEM.getResourceKey(stack.getItem());
 				if (key.isEmpty()) continue;
-				String path = key.get().location().getPath().replace(trimRegex, "");
+				String path = key.get().location().getPath().replaceAll(trimRegex, "");
 				var entry = treeMap.floorEntry(path);
 				if (entry != null) {
 					event.insertAfter(entry.getValue(), stack, visibility);
