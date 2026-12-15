@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
@@ -33,6 +34,6 @@ public class BlueprintDataMapProvider extends DataMapProvider {
 				.remove(ItemTags.NON_FLAMMABLE_WOOD);
 
 		this.builder(BlueprintDataMaps.MODDED_BIOME_SLICE_SIZES)
-				.add(ResourceLocation.fromNamespaceAndPath("modid", "example"), new ModdedBiomeSliceSizeEntry(8), false);
+				.add(ResourceLocation.fromNamespaceAndPath("modid", "example"), new ModdedBiomeSliceSizeEntry(8), false, new ModLoadedCondition("blueprint_test"));
 	}
 }

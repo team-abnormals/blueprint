@@ -1,5 +1,13 @@
 {
   "values": {
-    "modid:example": 8
+    "modid:example": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "blueprint_test"
+        }
+      ],
+      "neoforge:value": 8
+    }
   }
 }
