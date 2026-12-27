@@ -162,7 +162,7 @@ public final class PropertyUtil {
 		}
 
 		public BlockBehaviour.Properties leafPile() {
-			return BlockBehaviour.Properties.of().mapColor(this.leavesColor).replaceable().noCollission().strength(0.2F).sound(this.leavesSound).ignitedByLava().pushReaction(PushReaction.DESTROY);
+			return BlockBehaviour.Properties.of().mapColor(this.leavesColor).replaceable().noCollission().instabreak().sound(this.leavesSound).ignitedByLava().pushReaction(PushReaction.DESTROY);
 		}
 
 		@Deprecated(forRemoval = true)
